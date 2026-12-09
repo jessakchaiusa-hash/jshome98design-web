@@ -39,8 +39,7 @@ window.JSHExclusive = (() => {
           <span class="property-type-tag">${esc(p.type || "ทรัพย์")}</span>
           ${statusTag(p.status)}
           ${featured ? `<span class="excl-featured">⭐ แนะนำ</span>` : ""}
-          ${ph ? `<img class="thumb-bg" src="${img(ph, 640)}" alt="" aria-hidden="true" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" />
-          <img class="thumb-main" src="${img(ph, 640)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.style.display='none'" />` : ""}
+          ${ph ? `<img class="thumb-main" src="${img(ph, 640)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.style.display='none'" />` : ""}
         </div>
         <div class="property-body">
           ${priceLine(p)}

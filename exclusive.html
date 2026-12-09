@@ -120,7 +120,7 @@
     const sold = isSold(p.status);
     $("exBody").innerHTML = `
       <div class="excl-gallery">
-        <div class="excl-main${photos.length ? "" : " no-img"}">${photos.length ? `<img id="exMainBg" class="excl-main-bg" src="${img(photos[0], 400)}" alt="" aria-hidden="true" referrerpolicy="no-referrer" /><img id="exMain" src="${img(photos[0], 1400)}" alt="" referrerpolicy="no-referrer" />` : ""}</div>
+        <div class="excl-main${photos.length ? "" : " no-img"}">${photos.length ? `<img id="exMain" src="${img(photos[0], 1400)}" alt="" referrerpolicy="no-referrer" />` : ""}</div>
         ${photos.length > 1 ? `<div class="excl-thumbs">${photos.map((id, i) =>
           `<button type="button" data-ph="${esc(id)}" class="${i ? "" : "is-active"}"><img src="${img(id, 240)}" alt="" loading="lazy" referrerpolicy="no-referrer" /></button>`).join("")}</div>` : ""}
       </div>
@@ -147,7 +147,6 @@
     wireLineButtons($("exBody"));
     $("exBody").querySelectorAll("[data-ph]").forEach((b) => b.addEventListener("click", () => {
       $("exMain").src = img(b.dataset.ph, 1400);
-      $("exMainBg").src = img(b.dataset.ph, 400);
       $("exBody").querySelectorAll("[data-ph]").forEach((x) => x.classList.toggle("is-active", x === b));
     }));
     $("exShare").addEventListener("click", async () => {

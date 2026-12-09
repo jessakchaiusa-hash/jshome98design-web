@@ -1373,35 +1373,17 @@ body.member-lock { overflow: hidden; }
 .excl-modal > div > *:not(.excl-gallery) { margin-left: 22px; margin-right: 22px; }
 .excl-modal .member-close { background: rgba(255,255,255,0.9); border-radius: 50%; z-index: 3; }
 .excl-gallery { background: var(--green-100); }
-/* รูปใหญ่: แสดงเต็มทั้งใบ (รูปหน้าบ้านส่วนใหญ่เป็นแนวตั้ง) · พื้นที่ว่างข้างรูปเติมด้วยรูปเดียวกันแบบเบลอ ไม่ใช้ขอบดำ
-   ใช้ความสูงตายตัว (ไม่ใช้ aspect-ratio) — Safari บน iPhone ไม่ย่อรูปตาม aspect-ratio ทำให้รูปล้นกรอบ เห็นแค่หลังคา */
-.excl-main {
-  position: relative;
-  height: min(70vh, 133vw, 720px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  background: var(--green-900);
-}
-.excl-main.no-img { height: auto; aspect-ratio: 16 / 5; background: var(--green-100); }
-.excl-main-bg {
-  position: absolute;
-  inset: -40px;
-  width: calc(100% + 80px);
-  height: calc(100% + 80px);
-  object-fit: cover;
-  filter: blur(28px) brightness(0.85);
-}
-.excl-main img:not(.excl-main-bg) {
-  position: relative;
-  z-index: 1;
+/* รูปใหญ่: กรอบสูงตามสัดส่วนของรูปแต่ละใบ — เห็นเต็มทั้งใบ ไม่ตัด ไม่มีขอบ
+   (รูปแนวตั้งบนจอใหญ่จำกัดความสูง 85% ของจอ ให้ยังเห็นแถบรูปย่อย) */
+.excl-main { background: var(--bg-panel); min-height: 160px; }
+.excl-main.no-img { min-height: 0; aspect-ratio: 16 / 5; background: var(--green-100); }
+.excl-main img {
   display: block;
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
+  width: 100%;
   height: auto;
+  max-height: 85vh;
   object-fit: contain;
+  margin: 0 auto;
 }
 .excl-thumbs { display: flex; gap: 6px; overflow-x: auto; padding: 8px; }
 .excl-thumbs button { flex: none; width: 72px; height: 54px; padding: 0; border: 2px solid transparent; border-radius: 6px; overflow: hidden; cursor: pointer; background: none; }
@@ -1478,24 +1460,8 @@ body.member-lock { overflow: hidden; }
 .home-featured-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .home-featured-head h2 { margin: 0; }
 
-/* การ์ด JS Home Exclusive: กรอบแนวตั้ง แสดงรูปปกเต็มทั้งใบ (หน้าบ้านส่วนใหญ่เป็นรูปแนวตั้ง) ไม่ครอบตัด
-   พื้นที่ว่างข้างรูปเติมด้วยรูปเดียวกันแบบเบลอ · ใช้ position:absolute ให้ Safari บน iPhone ย่อรูปถูก */
-.excl-card .property-thumb { aspect-ratio: 3 / 4; background: var(--green-900); }
-.excl-card .property-thumb.no-img { aspect-ratio: 16 / 7; background: var(--green-100); }
-.excl-card .property-thumb img.thumb-bg {
-  position: absolute;
-  inset: -30px;
-  width: calc(100% + 60px);
-  height: calc(100% + 60px);
-  object-fit: cover;
-  filter: blur(22px) brightness(0.85);
-}
-.excl-card .property-thumb img.thumb-main {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
+/* การ์ด JS Home Exclusive: กรอบรูปสูงตามสัดส่วนของรูปปก — หน้าบ้านแนวตั้งเห็นเต็มหลัง ไม่ตัด ไม่มีขอบ */
+.excl-card .property-thumb { aspect-ratio: auto; min-height: 140px; }
+.excl-card .property-thumb.no-img { min-height: 0; aspect-ratio: 16 / 7; }
+.excl-card .property-thumb img.thumb-main { display: block; width: 100%; height: auto; }
 .excl-card .property-type-tag, .excl-card .excl-status, .excl-card .excl-featured { z-index: 2; }
