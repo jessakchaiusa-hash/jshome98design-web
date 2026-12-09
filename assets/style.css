@@ -1477,3 +1477,25 @@ body.member-lock { overflow: hidden; }
 .home-featured[hidden] { display: none; }
 .home-featured-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .home-featured-head h2 { margin: 0; }
+
+/* การ์ด JS Home Exclusive: กรอบแนวตั้ง แสดงรูปปกเต็มทั้งใบ (หน้าบ้านส่วนใหญ่เป็นรูปแนวตั้ง) ไม่ครอบตัด
+   พื้นที่ว่างข้างรูปเติมด้วยรูปเดียวกันแบบเบลอ · ใช้ position:absolute ให้ Safari บน iPhone ย่อรูปถูก */
+.excl-card .property-thumb { aspect-ratio: 3 / 4; background: var(--green-900); }
+.excl-card .property-thumb.no-img { aspect-ratio: 16 / 7; background: var(--green-100); }
+.excl-card .property-thumb img.thumb-bg {
+  position: absolute;
+  inset: -30px;
+  width: calc(100% + 60px);
+  height: calc(100% + 60px);
+  object-fit: cover;
+  filter: blur(22px) brightness(0.85);
+}
+.excl-card .property-thumb img.thumb-main {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.excl-card .property-type-tag, .excl-card .excl-status, .excl-card .excl-featured { z-index: 2; }
