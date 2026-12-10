@@ -1465,3 +1465,16 @@ body.member-lock { overflow: hidden; }
 .excl-card .property-thumb.no-img { min-height: 0; aspect-ratio: 16 / 7; }
 .excl-card .property-thumb img.thumb-main { display: block; width: 100%; height: auto; }
 .excl-card .property-type-tag, .excl-card .excl-status, .excl-card .excl-featured { z-index: 2; }
+
+/* วันหมดสัญญาเช่า (ทรัพย์ให้เช่า) */
+.excl-lease {
+  display: inline-block;
+  margin: 4px 0 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--orange-100);
+  color: var(--orange-700);
+  font-size: 13px;
+  font-weight: 600;
+}
+.excl-lease.big { font-size: 14.5px; padding: 5px 12px; }

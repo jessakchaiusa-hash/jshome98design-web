@@ -21,6 +21,17 @@ window.JSHExclusive = (() => {
     if (p.rent) parts.push(`<div class="excl-rent">เช่า ${money(p.rent)}${typeof p.rent === "number" ? " /เดือน" : ""}</div>`);
     return parts.join("") || `<div class="property-price muted">สอบถามราคา</div>`;
   }
+  // วันหมดสัญญาเช่า (ฟีดส่ง YYYY-MM-DD) → "28 ก.พ. 2570 (อีก 80 วัน)" · วันที่ผ่านไปแล้ว = ข้อมูลเก่า ไม่แสดง
+  function leaseText(p) {
+    const m = String(p.leaseEnd || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return "";
+    const d = new Date(+m[1], +m[2] - 1, +m[3]);
+    const now = new Date();
+    const days = Math.round((d - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+    if (days < 0) return "";
+    const mon = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."][+m[2] - 1];
+    return `${+m[3]} ${mon} ${+m[1] + 543}` + (days === 0 ? " (วันนี้)" : days <= 90 ? ` (อีก ${days} วัน)` : "");
+  }
   // ที่ดินแบบโฉนด: ฟีดส่ง landText มาแล้ว ("1 ไร่ 2 งาน 50 ตร.ว.") · ฟีดรุ่นเก่ามีแค่ land (ตร.ว. รวม)
   const landLabel = (p) => p.landText || (p.land ? `${p.land} ตร.ว.` : "");
 
@@ -43,6 +54,7 @@ window.JSHExclusive = (() => {
         </div>
         <div class="property-body">
           ${priceLine(p)}
+          ${leaseText(p) ? `<div class="excl-lease">📅 หมดสัญญาเช่า ${esc(leaseText(p))}</div>` : ""}
           <h4>${esc(p.name || p.type || "ทรัพย์")}</h4>
           ${p.location ? `<div class="property-loc">📍 ${esc(p.location)}</div>` : ""}
           <div class="property-meta">${specs(p).map((s) => `<span>${s}</span>`).join("")}</div>
@@ -83,5 +95,5 @@ window.JSHExclusive = (() => {
     return (await res.json()).map((r) => String(r.code || "").trim()).filter(Boolean);
   }
 
-  return { esc, img, isSold, money, statusTag, priceLine, specs, landLabel, card, load, featuredCodes, FEED_CACHE_KEY };
+  return { esc, img, isSold, money, statusTag, priceLine, specs, landLabel, leaseText, card, load, featuredCodes, FEED_CACHE_KEY };
 })();
